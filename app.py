@@ -15,6 +15,7 @@ import os
 from werkzeug.utils import secure_filename
 
 from werkzeug.security import generate_password_hash, check_password_hash
+from db_compat import get_connection, DB_INTEGRITY_ERRORS
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
@@ -68,9 +69,7 @@ def inject_cart():
 
 # Database Connection
 def get_db_connection():
-    conn = sqlite3.connect('database.db')
-    conn.row_factory = sqlite3.Row
-    return conn
+    return get_connection()
 def create_table():
 
     conn = get_db_connection()
@@ -1946,9 +1945,9 @@ def checkout():
         order_number = generate_order_number(conn)
         cur = conn.execute('''
             INSERT INTO orders (user_id, order_number, name, email, phone, address, city, state, pincode, total, status, payment_method, transaction_id, payment_status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
         ''', (session['user_id'], order_number, name, email, phone, address, city, state, pincode, total, 'Pending', payment_method, txn_id, pay_status))
-        order_id = cur.lastrowid
+        order_id = cur.fetchone()[0]
         for item in cart:
             conn.execute('''
                 INSERT INTO order_items (order_id, product_id, product_name, price, qty)
@@ -2597,7 +2596,7 @@ def task8():
 # Task 9 - To Do List
 
 def create_todo_table():
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -2617,7 +2616,7 @@ create_todo_table()
 @app.route('/task9', methods=['GET', 'POST'])
 def task9():
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     if request.method == 'POST':
@@ -2641,7 +2640,7 @@ def task9():
 @app.route('/delete_todo/<int:todo_id>', methods=['POST'])
 def delete_todo(todo_id):
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("DELETE FROM todos WHERE id = ?", (todo_id,))
@@ -2653,7 +2652,7 @@ def delete_todo(todo_id):
 # Task 10 - Expense Tracker
 
 def create_expense_table():
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -2675,7 +2674,7 @@ create_expense_table()
 @app.route('/task10', methods=['GET', 'POST'])
 def task10():
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     error = None
@@ -2726,7 +2725,7 @@ def task10():
 @app.route('/delete_expense/<int:expense_id>', methods=['POST'])
 def delete_expense(expense_id):
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute(
@@ -2774,7 +2773,7 @@ def dashboard():
 
 def create_users_table():
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -2806,7 +2805,7 @@ def register():
 
         hashed_password = generate_password_hash(password)
 
-        conn = sqlite3.connect('database.db')
+        conn = get_db_connection()
         cursor = conn.cursor()
 
         try:
@@ -2821,7 +2820,7 @@ def register():
 
             return redirect(url_for('login'))
 
-        except sqlite3.IntegrityError:
+        except DB_INTEGRITY_ERRORS:
 
             flash("Email already registered.")
 
@@ -2959,7 +2958,7 @@ def change_password():
         new_password = request.form['new_password']
         confirm_password = request.form['confirm_password']
 
-        conn = sqlite3.connect('database.db')
+        conn = get_db_connection()
         cursor = conn.cursor()
 
         cursor.execute(
@@ -3000,7 +2999,7 @@ def change_password():
 
 def create_contact_table():
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -3038,7 +3037,7 @@ def task14():
 
         else:
 
-            conn = sqlite3.connect('database.db')
+            conn = get_db_connection()
             cursor = conn.cursor()
 
             cursor.execute("""
@@ -3068,7 +3067,7 @@ def admin():
 
     search = request.args.get('search', '').strip()
 
-    conn = sqlite3.connect('database.db')
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     # Search users by username or email
@@ -3882,7 +3881,7 @@ def task34_sort():
         students=students,
         sort_by=sort_by
     )
-if __name__ == '__main__':
+def initialize_database():
     create_table()
     create_products_table()
     create_store_tables()
@@ -3890,25 +3889,10 @@ if __name__ == '__main__':
     ensure_payment_columns()
     ensure_products_brand_column()
     ensure_admin_user()
-    seed_products()
-    seed_smartphones()
-    seed_smartphones_batch2()
-    seed_smartphones_batch3()
-    seed_smartphones_batch4()
-    seed_redmi_note15_pro()
-    seed_laptops()
-    seed_laptops2()
-    seed_headphones()
-    seed_smartwatches()
-    seed_smartphones2()
-    seed_laptops3()
-    seed_headphones2()
-    seed_smartwatches2()
-    seed_smartphones3()
-    seed_laptops4()
-    seed_headphones3()
-    seed_smartwatches3()
-    ensure_smartphone_images()
-    seed_demo_orders()
-   
+
+
+initialize_database()
+
+
+if __name__ == '__main__':
     app.run(host="127.0.0.1", port=8000, debug=True, use_reloader=False)
