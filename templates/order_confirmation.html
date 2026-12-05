@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed | TechNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.app-navbar .container{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px;flex-wrap:wrap}
+.app-navbar .brand{text-decoration:none}
+.app-navbar .nav-links{display:flex;gap:6px;flex:1}
+.app-navbar .nav-links a{color:var(--tn-muted);text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;transition:.2s}
+.app-navbar .nav-links a:hover,.app-navbar .nav-links a.active{color:var(--tn-blue);background:#eff6ff}
+.app-navbar .cart-link{color:var(--tn-primary);font-weight:700;text-decoration:none;padding:8px 12px}
+
+.confirm-wrap{max-width:760px;margin:0 auto;text-align:center}
+.success-icon{width:96px;height:96px;border-radius:50%;background:#d1fae5;color:#059669;display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto 20px;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.confirm-wrap h1{font-size:32px;font-weight:800;color:var(--tn-primary);margin-bottom:8px}
+.confirm-wrap .lead{color:var(--tn-muted);margin-bottom:22px}
+.order-chip{display:inline-flex;align-items:center;gap:8px;background:var(--tn-blue);color:#fff;padding:11px 22px;border-radius:30px;font-weight:800;font-size:15px;margin-bottom:26px;box-shadow:0 6px 18px rgba(37,99,235,.3)}
+.confirm-card{background:#fff;border:1px solid var(--tn-line);border-radius:18px;padding:26px;text-align:left;margin-bottom:20px;box-shadow:0 6px 24px rgba(37,99,235,.07)}
+.confirm-card h3{font-size:16px;font-weight:800;color:var(--tn-primary);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.confirm-card h3 i{color:var(--tn-blue)}
+.ci-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f9}
+.ci-row:last-child{border-bottom:none}
+.ci-name{font-weight:700;color:var(--tn-primary)}
+.ci-meta{color:var(--tn-muted);font-size:12px}
+.ci-price{margin-left:auto;font-weight:800;color:var(--tn-primary)}
+.confirm-total{display:flex;justify-content:space-between;align-items:center;background:var(--tn-blue);color:#fff;border-radius:12px;padding:16px 20px;margin-top:16px;font-weight:800;font-size:22px}
+.addr-line{color:#334155;line-height:1.8;font-size:14px}
+.badge-pay{display:inline-flex;align-items:center;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.badge-method{background:#dbeafe;color:#1d4ed8}
+.badge-status{background:#fef3c7;color:#92400e}
+.confirm-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+@media(max-width:640px){.confirm-wrap h1{font-size:26px}.confirm-total{font-size:18px}.app-navbar .nav-links{order:3;width:100%}}
+</style>
+</head>
+<body>
+
+<nav class="app-navbar">
+    <div class="container">
+        <a href="/" class="brand"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a><a href="/products">Products</a><a href="/brands">Brands</a><a href="/categories">Categories</a><a href="/contact">Contact</a>
+            {% if username %}<a href="/profile">Profile</a><a href="/my-orders">My Orders</a><a href="/logout">Logout</a>
+            {% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}
+        </div>
+        <a href="/cart" class="cart-link"><i class="bi bi-cart4"></i> Cart <span class="cart-badge">{{ cart_count }}</span></a>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container confirm-wrap">
+        <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+        <h1>Order Placed Successfully</h1>
+        <p class="lead">Thank you for shopping with TechNova.</p>
+        <div class="order-chip"><i class="bi bi-hash"></i> {{ order.order_number }}</div>
+
+        <div class="confirm-card">
+            <h3><i class="bi bi-box-seam"></i> Order Items</h3>
+            {% for it in items %}
+            <div class="ci-row">
+                <div><div class="ci-name">{{ it['product_name'] }}</div><div class="ci-meta">{{ it['price']|format_price }} × {{ it['qty'] }}</div></div>
+                <div class="ci-price">{{ (it['price'] * it['qty'])|format_price }}</div>
+            </div>
+            {% endfor %}
+            <div class="confirm-total"><span>Total</span><span>{{ order.total|format_price }}</span></div>
+        </div>
+
+        <div class="confirm-card">
+            <h3><i class="bi bi-truck"></i> Delivery & Payment</h3>
+            <div class="addr-line"><strong>{{ order.name }}</strong><br>{{ order.address }}, {{ order.city }}, {{ order.state }} - {{ order.pincode }}<br>Phone: {{ order.phone }} · Email: {{ order.email }}</div>
+            <div style="margin-top:14px;">
+                <span class="badge-pay badge-method">{{ order.payment_method }}</span>
+                <span class="badge-pay badge-status" style="margin-left:8px;">{{ order.payment_status }}</span>
+            </div>
+        </div>
+
+        <div class="confirm-actions">
+            <a href="/my-orders" class="btn btn-primary"><i class="bi bi-bag-check"></i> View My Orders</a>
+            <a href="/products" class="btn btn-outline">Continue Shopping</a>
+        </div>
+    </div>
+</section>
+
+<footer><div class="container">&copy; 2026 TechNova &middot; <span>Designed for a premium shopping experience</span></div></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

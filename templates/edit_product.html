@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Product</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f0ff, #edf4ff);
+    padding: 35px 15px;
+    color: #252a50;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.form-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(60,50,120,.08);
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #9298ad;
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.field {
+    margin-bottom: 5px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e2e5ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #fafbff;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #8065e9;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.current-image {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.current-image img {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #f5f6fc;
+    padding: 5px;
+    border: 1px solid #e2e5ef;
+}
+
+.checkboxes {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkboxes input {
+    width: auto;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button, .back {
+    padding: 14px 23px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button {
+    background: linear-gradient(100deg, #7257dd, #9878ef);
+    color: white;
+}
+
+.back {
+    background: #eef0f8;
+    color: #333;
+}
+
+button:hover, .back:hover {
+    opacity: .85;
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="form-card">
+
+<h1>✏️ Edit Product</h1>
+
+<p class="subtitle">
+Update product information and inventory.
+</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="form-grid">
+
+<div class="field">
+<label>Product Name *</label>
+<input type="text" name="name" value="{{ product['name'] }}" required>
+</div>
+
+<div class="field">
+<label>Category *</label>
+<input type="text" name="category" value="{{ product['category'] }}" placeholder="Example: smartphones" required>
+</div>
+
+<div class="field full">
+<label>Product Description</label>
+<textarea name="description" placeholder="Enter product details...">{{ product['description'] }}</textarea>
+</div>
+
+<div class="field">
+<label>Product Price (₹) *</label>
+<input type="number" name="price" min="0.01" step="0.01" value="{{ product['price'] }}" required>
+</div>
+
+<div class="field">
+<label>Old Price (₹)</label>
+<input type="number" name="old_price" min="0" step="0.01" value="{{ product['old_price'] if product['old_price'] else '' }}">
+</div>
+
+<div class="field">
+<label>Discount (%)</label>
+<input type="number" name="discount" min="0" max="100" value="{{ product['discount'] }}">
+</div>
+
+<div class="field">
+<label>Stock Quantity</label>
+<input type="number" name="stock" min="0" value="{{ product['stock'] }}">
+</div>
+
+<div class="field">
+<label>Rating</label>
+<select name="rating">
+    <option value="5" {% if product['rating'] == 5 %}selected{% endif %}>5 Stars</option>
+    <option value="4" {% if product['rating'] == 4 %}selected{% endif %}>4 Stars</option>
+    <option value="3" {% if product['rating'] == 3 %}selected{% endif %}>3 Stars</option>
+    <option value="2" {% if product['rating'] == 2 %}selected{% endif %}>2 Stars</option>
+    <option value="1" {% if product['rating'] == 1 %}selected{% endif %}>1 Star</option>
+    <option value="0" {% if product['rating'] == 0 %}selected{% endif %}>No Rating</option>
+</select>
+</div>
+
+<div class="field">
+<label>Product Image (leave empty to keep current)</label>
+{% if product['image'] %}
+<div class="current-image">
+    {% if product['image'].startswith('http') %}
+    <img src="{{ product['image'] }}" alt="Current">
+    {% else %}
+    <img src="{{ url_for('static', filename=product['image']) }}" alt="Current">
+    {% endif %}
+    <span style="font-size:12px;color:#9298ad;">Current image</span>
+</div>
+{% endif %}
+<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+</div>
+
+</div>
+
+<div class="checkboxes">
+
+<label>
+<input type="checkbox" name="best_seller" {% if product['best_seller'] %}checked{% endif %}>
+Best Seller
+</label>
+
+<label>
+<input type="checkbox" name="new_arrival" {% if product['new_arrival'] %}checked{% endif %}>
+New Arrival
+</label>
+
+</div>
+
+<div class="buttons">
+
+<button type="submit">
+💾 Update Product
+</button>
+
+<a href="{{ url_for('admin_products') }}" class="back">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add New Employee</h2>
+
+    <form method="POST">
+
+        <input type="text" name="name"
+        placeholder="Employee Name" required>
+
+        <input type="number" name="age"
+        placeholder="Age" required>
+
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input type="text" name="department"
+        placeholder="Department" required>
+
+        <input type="text" name="designation"
+        placeholder="Designation" required>
+
+        <input type="number" name="salary"
+        placeholder="Salary" required>
+
+        <input type="email" name="email"
+        placeholder="Email" required>
+
+        <input type="text" name="phone"
+        placeholder="Phone Number" required>
+
+        <button type="submit">Save Employee</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

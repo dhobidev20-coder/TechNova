@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center text-primary mb-4">
+            Student Management System
+        </h2>
+
+        <h4>Add New Student</h4>
+
+        <form method="POST">
+
+            <label>Student Name</label>
+            <input type="text" name="name"
+                   class="form-control mb-3" required>
+
+            <label>Age</label>
+            <input type="number" name="age"
+                   class="form-control mb-3" required>
+
+            <label>Course</label>
+            <input type="text" name="course"
+                   class="form-control mb-3" required>
+
+            <label>Percentage</label>
+            <input type="number" step="any" name="percentage"
+                   class="form-control mb-3" required>
+
+            <button class="btn btn-primary w-100">
+                Add Student
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h4 class="mb-3">Student List</h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                        <th>Percentage</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+                        <td>{{ student['id'] }}</td>
+                        <td>{{ student['name'] }}</td>
+                        <td>{{ student['age'] }}</td>
+                        <td>{{ student['course'] }}</td>
+                        <td>{{ student['percentage'] }}%</td>
+
+                        <td>
+                            <a href="{{ url_for('task26_profile', id=student['id']) }}"
+                               class="btn btn-info btn-sm">
+                                View Profile
+                            </a>
+                            <a href="{{ url_for('task27_edit', id=student['id']) }}"
+   class="btn btn-warning btn-sm">
+    Edit
+</a>
+<form action="{{ url_for('task28_delete', id=student['id']) }}"
+      method="POST"
+      style="display:inline;">
+
+    <button type="submit"
+            class="btn btn-danger btn-sm"
+            onclick="return confirm('Are you sure you want to delete this student?')">
+
+        Delete
+
+    </button>
+
+</form>
+<form method="GET" action="{{ url_for('task26_students') }}"
+      class="d-flex gap-2 mb-3">
+
+    <input type="text"
+           name="search"
+           class="form-control"
+           placeholder="Search by Name, Course or ID"
+           value="{{ search_query }}">
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    <a href="{{ url_for('task26_students') }}"
+       class="btn btn-secondary">
+        Reset
+    </a>
+
+</form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No Students Found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

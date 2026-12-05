@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect x="205" y="80" width="190" height="380" rx="30" fill="#1a7f37"/>
+  <rect x="218" y="93" width="164" height="354" rx="22" fill="#0b1020" opacity="0.92"/>
+  <rect x="285" y="70" width="30" height="8" rx="4" fill="#1a7f37"/>
+  <circle cx="300" cy="110" r="5" fill="#1f2937"/>
+  <text x="300" y="505" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">OPPO</text>
+  <text x="300" y="535" font-family="Arial, sans-serif" font-size="20" fill="#475569" text-anchor="middle">OPPO Find X9</text>
+  <text x="300" y="568" font-family="Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">TechNova</text>
+</svg>

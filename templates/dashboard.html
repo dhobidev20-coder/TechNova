@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Internship Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.65),
+            rgba(245, 235, 255, 0.75)
+        ),
+        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+        /* NAVBAR */
+
+        .app-navbar {
+            width: 94%;
+            margin: 15px auto;
+            padding: 15px 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 22px;
+
+            box-shadow: 0 8px 30px rgba(90,60,150,0.10);
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: #321b78;
+        }
+
+        .brand i {
+            color: #8246e8;
+            margin-right: 8px;
+        }
+
+        .brand span {
+            color: #a34fe7;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link-custom {
+            color: #493a79;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-link-custom:hover {
+            color: #a044ed;
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg,#7136d8,#b76af1);
+            color: white;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg,#ee52b5,#ff79c8);
+            color: white;
+            padding: 11px 21px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(238,82,181,0.25);
+        }
+
+        .logout-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            width: 94%;
+            max-width: 1550px;
+            margin: 30px auto;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 260px;
+            padding: 45px 55px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+
+            position: relative;
+            overflow: hidden;
+
+            border-radius: 28px;
+
+            background:
+                radial-gradient(circle at 90% 20%, rgba(255,255,255,.3), transparent 25%),
+                linear-gradient(115deg,#4820b5,#8950e9,#c17bf1);
+
+            box-shadow: 0 18px 40px rgba(104,57,190,0.24);
+            color: white;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 9px 17px;
+            border-radius: 30px;
+
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.25);
+
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(30px,4vw,48px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #f1e8ff;
+            margin-bottom: 22px;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-pills span {
+            background: rgba(255,255,255,0.18);
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero-art {
+            font-size: 115px;
+            min-width: 180px;
+            text-align: center;
+            filter: drop-shadow(0 12px 15px rgba(25,10,80,.25));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* DASHBOARD LAYOUT */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* SECTION */
+
+        .management-section {
+            padding: 22px;
+            margin-bottom: 25px;
+
+            background: rgba(255,255,255,0.45);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 25px;
+
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 25px rgba(80,50,140,0.07);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 17px;
+            font-size: 25px;
+            color: white;
+
+            background: linear-gradient(135deg,#7543e5,#b17af7);
+            box-shadow: 0 7px 15px rgba(117,67,229,.22);
+        }
+
+        .employee-icon {
+            background: linear-gradient(135deg,#ef62bd,#f59bcb);
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            color: #29195f;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #756b99;
+            margin: 4px 0 0;
+        }
+
+        /* MANAGEMENT CARDS */
+
+        .management-cards {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 15px;
+        }
+
+        .feature-card {
+            padding: 22px;
+            min-height: 170px;
+
+            background: rgba(255,255,255,0.76);
+            border: 1px solid rgba(255,255,255,0.95);
+            border-radius: 20px;
+
+            box-shadow: 0 8px 20px rgba(90,60,150,.08);
+            transition: .35s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(90,60,150,.15);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 27px;
+            margin-bottom: 13px;
+
+            background: #eee3ff;
+            color: #7643d5;
+        }
+
+        .feature-icon.blue {
+            background: #e0f0ff;
+            color: #2589db;
+        }
+
+        .feature-icon.pink {
+            background: #ffe2f3;
+            color: #df4d9f;
+        }
+
+        .feature-icon.orange {
+            background: #ffecd8;
+            color: #ed922d;
+        }
+
+        .feature-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 7px;
+            color: #29195f;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #7c7398;
+            margin-bottom: 15px;
+        }
+
+        .feature-btn {
+            display: inline-block;
+            padding: 10px 17px;
+            border-radius: 25px;
+
+            background: linear-gradient(135deg,#713be0,#a05bed);
+            color: white;
+
+            font-size: 12px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .feature-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(110,55,220,.25);
+        }
+
+        .feature-btn.blue-btn {
+            background: linear-gradient(135deg,#168ce4,#4bb8f5);
+        }
+
+        .feature-btn.pink-btn {
+            background: linear-gradient(135deg,#e83ca6,#f77bc3);
+        }
+
+        .feature-btn.orange-btn {
+            background: linear-gradient(135deg,#f39a29,#ffbd55);
+        }
+
+        /* PRACTICAL TASK PANEL */
+
+        .tasks-panel {
+            padding: 22px;
+            height: fit-content;
+
+            background: rgba(255,255,255,0.56);
+            backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 25px;
+
+            box-shadow: 0 10px 30px rgba(90,60,150,.09);
+        }
+
+        .tasks-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tasks-heading-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(135deg,#713be0,#bb75f4);
+            color: white;
+            font-size: 25px;
+        }
+
+        .tasks-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .tasks-heading p {
+            font-size: 12px;
+            color: #7c7398;
+            margin: 5px 0 0;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 12px;
+        }
+
+        .task-card {
+            padding: 17px 8px;
+            text-align: center;
+
+            border-radius: 17px;
+            background: rgba(255,255,255,.85);
+            border: 1px solid #eee5ff;
+
+            transition: .3s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 9px 20px rgba(110,65,190,.12);
+        }
+
+        .task-number {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 10px;
+
+            background: #eadbff;
+            color: #713be0;
+
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .task-card h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #34236e;
+            margin-bottom: 4px;
+        }
+
+        .task-card p {
+            font-size: 11px;
+            color: #9286b2;
+            margin: 0;
+        }
+
+        .task-open {
+            display: block;
+            margin-top: 20px;
+            padding: 14px;
+
+            text-align: center;
+            border-radius: 15px;
+
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+
+            background: linear-gradient(100deg,#743ee4,#b15bed);
+            box-shadow: 0 7px 18px rgba(115,60,220,.2);
+        }
+
+        .task-open:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            width: 94%;
+            margin: 40px auto 15px;
+            padding: 22px;
+
+            text-align: center;
+            color: white;
+
+            background: linear-gradient(100deg,#25105e,#5422aa,#27115e);
+            border-radius: 25px;
+
+            box-shadow: 0 8px 25px rgba(50,20,100,.2);
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #ff83d0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art {
+                font-size: 80px;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .app-navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-right {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 35px 22px;
+                text-align: center;
+                flex-direction: column;
+            }
+
+            .hero-art {
+                font-size: 65px;
+            }
+
+            .hero-pills {
+                justify-content: center;
+            }
+
+            .management-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 19px;
+            }
+
+            .main-container {
+                width: 92%;
+            }
+        }
+        .card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow: 0 8px 32px rgba(80, 50, 120, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(80, 50, 120, 0.2);
+}
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        rgba(196, 181, 253, 0.75),
+        rgba(251, 207, 232, 0.75)
+    );
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 25px;
+
+    padding: 45px;
+    margin: 25px 0;
+
+    box-shadow: 0 10px 30px rgba(100, 70, 150, 0.12);
+}
+
+.hero-section h1 {
+    color: #4c1d95;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.hero-section p {
+    color: #6b5b80;
+    font-size: 16px;
+    margin-top: 12px;
+}
+.sidebar {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+
+    padding: 30px;
+    min-height: 40vh;
+
+    box-shadow: 0 8px 10px rgba(80, 50, 120, 0.12);
+}
+
+.sidebar h3 {
+    color: #6d28d9;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+
+    color: #5b4b75;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: linear-gradient(135deg, #c4b5fd, #fbcfe8);
+    color: #4c1d95;
+    transform: translateX(5px);
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="app-navbar">
+
+        <div class="brand">
+            <i class="bi bi-mortarboard-fill"></i>
+            Python<span>Internship</span>
+        </div>
+        <div class="hero-section">
+    <h1>Welcome to Python Internship Dashboard 🌸</h1>
+
+    <p>
+        Manage your students, employees and internship tasks
+        from one beautiful dashboard.
+    </p>
+</div>
+
+
+    </nav>
+
+
+    <main class="main-container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    ✨ Python Internship Project
+                </div>
+
+                <h1>Welcome to Your Dashboard 👋</h1>
+
+                <p>
+                    Learn Python, Flask, HTML, CSS and Database Development.
+                </p>
+
+                <div class="hero-pills">
+                    <span><i class="bi bi-journal-code"></i> 30+ Practical Tasks</span>
+                    <span><i class="bi bi-people-fill"></i> Manage Records</span>
+                    <span><i class="bi bi-rocket-takeoff-fill"></i> Build Your Skills</span>
+                </div>
+
+            </div>
+
+            <div class="hero-art">
+                💻
+            </div>
+
+        </section>
+        <div class="sidebar">
+
+    <h3>🌸 My Dashboard</h3>
+
+    <a href="/">🏠 Home</a>
+
+    <a href="/students">👨‍🎓 Students</a>
+
+    <a href="/employees">👨‍💼 Employees</a>
+
+    <a href="/math">🧮 Mathematics</a>
+
+    <a href="/export-students">📊 Export Students</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+
+        <!-- DASHBOARD GRID -->
+
+        <div class="dashboard-grid">
+
+            <div class="left-column">
+
+                <!-- STUDENT MANAGEMENT -->
+
+                <section class="management-section">
+
+                    <div class="section-header">
+
+                        <div class="section-icon">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+
+                        <div>
+                            <h2>Student Management</h2>
+                            <p>Manage student information and academic records.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="management-cards">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+
+                            <h3>Student Management System</h3>
+
+                            <p>
+                                Add, edit, delete and manage student records.
+                            </p>
+
+                            <a href="{{ url_for('task26_students') }}" class="feature-btn">
+                                Open Students <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon blue">
+                                <i class="bi bi-file-earmark-text-fill"></i>
+                            </div>
+
+                            <h3>Student Records</h3>
+
+                            <p>
+                                View all registered students and their details.
+                            </p>
+
+                            <a href="{{ url_for('task26_students') }}" class="feature-btn blue-btn">
+                                View Records <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EMPLOYEE MANAGEMENT -->
+
+                <section class="management-section">
+
+                    <div class="section-header">
+
+                        <div class="section-icon employee-icon">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+
+                        <div>
+                            <h2>Employee Management</h2>
+                            <p>Organize employee information and records.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="management-cards">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon pink">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+
+                            <h3>Employee Management System</h3>
+
+                            <p>
+                                Add new employees and manage their professional information.
+                            </p>
+
+                            <a href="{{ url_for('add_employee') }}" class="feature-btn pink-btn">
+                                Add Employee <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon orange">
+                                <i class="bi bi-folder-fill"></i>
+                            </div>
+
+                            <h3>Employee Records</h3>
+
+                            <p>
+                                View, search, edit and delete employee records.
+                            </p>
+
+                            <a href="{{ url_for('employees') }}" class="feature-btn orange-btn">
+                                View Employees <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- PRACTICAL TASKS -->
+
+            <section class="tasks-panel">
+
+                <div class="tasks-heading">
+
+                    <div class="tasks-heading-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <div>
+                        <h2>My Practical Tasks</h2>
+                        <p>Explore your completed internship tasks.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="tasks-grid">
+
+                    {% for task in tasks %}
+
+                    <a href="{{ task.url }}" class="task-card">
+
+                        <div class="task-number">
+                            {{ task.number }}
+                        </div>
+
+                        <h4>Task {{ task.number }}</h4>
+
+                        <p>{{ task.name }}</p>
+
+                    </a>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <a href="#all-tasks" class="task-open">
+                    <i class="bi bi-grid-fill"></i>
+                    View All Practical Tasks
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Python Internship Project
+        &nbsp; | &nbsp;
+        Made with <span>❤️</span> using Flask & Bootstrap
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

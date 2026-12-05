@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 550px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, select {
+            width: 85%;
+            padding: 12px;
+            margin: 8px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .total {
+            background: #d4edda;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <h3>Add New Expense</h3>
+
+    <form method="POST" action="/task10">
+
+        <input type="text"
+               name="title"
+               placeholder="Expense Name"
+               required>
+
+        <input type="number"
+               name="amount"
+               placeholder="Amount"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Education">Education</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br>
+
+        <button type="submit">Add Expense</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="total">
+
+        <h2>Total Expenses</h2>
+
+        <h1>₹ {{ total }}</h1>
+
+    </div>
+
+    <h2>Expense History</h2>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+
+        {% for expense in expenses %}
+
+        <tr>
+            <td>{{ expense[1] }}</td>
+            <td>₹ {{ expense[2] }}</td>
+            <td>{{ expense[3] }}</td>
+
+            <td>
+                <form method="POST"
+                      action="{{ url_for('delete_expense', expense_id=expense[0]) }}">
+
+                    <button class="delete" type="submit">
+                        Delete
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="4">No expenses added yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

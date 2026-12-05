@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 65%;
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .task {
+            background: #f1f1f1;
+            padding: 12px;
+            margin: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My To-Do List</h1>
+
+    <form method="POST" action="/task9">
+
+        <input type="text"
+               name="task"
+               placeholder="Enter your task"
+               required>
+
+        <button type="submit">Add</button>
+
+    </form>
+
+    <h3>My Tasks</h3>
+
+    {% for todo in todos %}
+
+    <div class="task">
+
+        <span>{{ todo[1] }}</span>
+
+        <form method="POST"
+              action="{{ url_for('delete_todo', todo_id=todo[0]) }}">
+
+            <button class="delete" type="submit">
+                Delete
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <p>No tasks added yet!</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

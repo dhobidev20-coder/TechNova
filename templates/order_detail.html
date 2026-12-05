@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order {{ order.order_number }} | TechNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.detail-wrap{max-width:900px;margin:0 auto}
+.back-link{color:var(--neon);text-decoration:none;font-weight:600;display:inline-flex;gap:6px;align-items:center;margin-bottom:16px}
+.order-top{background:var(--tn-panel);border:1px solid var(--tn-line);border-radius:18px;padding:22px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:var(--tn-shadow)}
+.order-top h2{color:var(--ink);font-size:22px;margin-bottom:4px}
+.order-top .meta{color:var(--muted)}
+.status{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:6px 12px;border-radius:20px}
+.status.delivered{background:rgba(16,185,129,.15);color:#34d399}.status.shipped{background:rgba(59,130,246,.15);color:#60a5fa}.status.processing,.status.pending{background:rgba(245,158,11,.15);color:#fbbf24}.status.cancelled{background:rgba(239,68,68,.15);color:#f87171}
+.timeline{display:flex;justify-content:space-between;position:relative;margin:8px 0 26px;padding:0 10px}
+.timeline::before{content:'';position:absolute;top:19px;left:8%;right:8%;height:3px;background:var(--tn-line)}
+.tl-step{position:relative;z-index:1;text-align:center;flex:1}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:var(--tn-panel);border:3px solid var(--tn-line);color:var(--muted);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.tl-step.done .tl-dot{background:#10b981;border-color:#10b981;color:#fff}.tl-step.current .tl-dot{background:var(--tn-secondary);border-color:var(--tn-secondary);color:#fff;box-shadow:0 0 0 5px rgba(59,130,246,.15)}
+.tl-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.panel{background:var(--tn-panel);border:1px solid var(--tn-line);border-radius:18px;padding:24px;box-shadow:var(--tn-shadow);margin-bottom:20px}
+.panel h3{color:var(--ink);margin-bottom:14px;display:flex;gap:8px;align-items:center}.panel h3 i{color:var(--neon)}
+.order-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--tn-line)}.order-item:last-child{border-bottom:none}
+.oi-name{font-weight:700;color:var(--ink)}.oi-price,.oi-qty{color:var(--muted);font-size:13px}.oi-qty{margin-left:auto;font-weight:600}
+.info-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--tn-line);font-size:13px}.info-row .k{color:var(--muted)}.info-row .v{color:var(--ink);font-weight:600;text-align:right}
+.grand{display:flex;justify-content:space-between;padding:14px 18px;background:var(--tn-primary);border-radius:12px;margin-top:14px;font-weight:800}
+@media(max-width:720px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="app-navbar">
+    <div class="container">
+        <a href="/" class="brand"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a><a href="/products">Products</a><a href="/brands">Brands</a><a href="/categories">Categories</a><a href="/contact">Contact</a>
+            {% if username %}<a href="/profile">Profile</a><a href="/my-orders" class="active">My Orders</a><a href="/logout">Logout</a>
+            {% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}
+        </div>
+        <div class="nav-actions"><a href="/cart" class="cart-link"><i class="bi bi-cart4"></i><span class="cart-badge">{{ cart_count }}</span></a></div>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container detail-wrap">
+        <a href="/my-orders" class="back-link"><i class="bi bi-arrow-left"></i> Back to My Orders</a>
+        <div class="order-top">
+            <div><h2>Order {{ order.order_number }}</h2><div class="meta">{{ order.created_at }} · {{ order.payment_method }} · {{ order.payment_status }}</div></div>
+            <span class="status {{ order.status|lower }}">{{ order.status }}</span>
+        </div>
+        {% set steps = ['Pending','Processing','Shipped','Delivered'] %}
+        {% set current = steps.index(order.status) if order.status in steps else 0 %}
+        <div class="timeline">
+            {% for s in steps %}
+            <div class="tl-step {% if loop.index0 < current %}done{% elif loop.index0 == current %}current{% endif %}">
+                <div class="tl-dot">{% if loop.index0 < current %}<i class="bi bi-check-lg"></i>{% else %}{{ loop.index }}{% endif %}</div>
+                <div class="tl-label">{{ s }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="two-col">
+            <div class="panel">
+                <h3><i class="bi bi-box-seam"></i> Items</h3>
+                {% for it in items %}
+                <div class="order-item">
+                    <div><div class="oi-name">{{ it['product_name'] }}</div><div class="oi-price">{{ it['price']|format_price }}</div></div>
+                    <div class="oi-qty">Qty: {{ it['qty'] }}</div>
+                </div>
+                {% endfor %}
+                <div class="grand"><span>Total</span><span>{{ order.total|format_price }}</span></div>
+            </div>
+            <div class="panel">
+                <h3><i class="bi bi-truck"></i> Shipping</h3>
+                <div class="info-row"><span class="k">Name</span><span class="v">{{ order.name }}</span></div>
+                <div class="info-row"><span class="k">Phone</span><span class="v">{{ order.phone }}</span></div>
+                <div class="info-row"><span class="k">Address</span><span class="v">{{ order.address }}, {{ order.city }} - {{ order.pincode }}</span></div>
+                <div class="info-row"><span class="k">Payment</span><span class="v">{{ order.payment_method }} ({{ order.payment_status }})</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer><div class="container">&copy; 2026 TechNova &middot; <span>Dark neon theme</span></div></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

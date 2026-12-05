@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | TechNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.orders-wrap{max-width:960px;margin:0 auto}
+.empty-state{text-align:center;padding:60px 20px;background:var(--tn-panel);border:1px dashed var(--tn-line);border-radius:20px}
+.empty-state i{font-size:50px;color:var(--tn-neon);display:block;margin-bottom:14px}
+.empty-state p{color:var(--muted);margin-bottom:22px}
+.order-card{background:var(--tn-panel);border:1px solid var(--tn-line);border-radius:18px;margin-bottom:20px;box-shadow:var(--tn-shadow);transition:.3s}
+.order-card:hover{box-shadow:var(--tn-shadow-h)}
+.order-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#0b1428;border-bottom:1px solid var(--tn-line);flex-wrap:wrap;gap:10px}
+.order-head .on{font-weight:800;color:var(--ink)}
+.order-head .od{color:var(--muted);font-size:13px}
+.status{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:5px 12px;border-radius:20px}
+.status.delivered{background:rgba(16,185,129,.15);color:#34d399}.status.shipped{background:rgba(59,130,246,.15);color:#60a5fa}
+.status.processing{background:rgba(245,158,11,.15);color:#fbbf24}.status.pending{background:rgba(245,158,11,.15);color:#fbbf24}.status.cancelled{background:rgba(239,68,68,.15);color:#f87171}
+.order-body{padding:6px 22px 16px}
+.order-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--tn-line)}
+.order-item:last-child{border-bottom:none}
+.oi-name{font-weight:700;color:var(--ink)}
+.oi-price,.oi-qty{color:var(--muted);font-size:13px}
+.oi-qty{margin-left:auto;font-weight:600}
+.order-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--tn-line);flex-wrap:wrap;gap:10px}
+.order-foot .total{font-weight:800;font-size:18px;color:var(--ink)}
+.order-foot .total span{font-size:13px;color:var(--muted);margin-right:6px;font-weight:600}
+</style>
+</head>
+<body>
+<nav class="app-navbar">
+    <div class="container">
+        <a href="/" class="brand"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a><a href="/products">Products</a><a href="/brands">Brands</a><a href="/categories">Categories</a><a href="/contact">Contact</a>
+            {% if username %}<a href="/profile">Profile</a><a href="/my-orders" class="active">My Orders</a><a href="/logout">Logout</a>
+            {% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}
+        </div>
+        <div class="nav-actions"><a href="/cart" class="cart-link"><i class="bi bi-cart4"></i><span class="cart-badge">{{ cart_count }}</span></a></div>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container orders-wrap">
+        <h2 style="color:var(--ink);margin-bottom:20px;">My Orders</h2>
+        {% if orders %}
+            {% for o in orders %}
+            <div class="order-card">
+                <div class="order-head">
+                    <div><div class="on">Order {{ o.order_number }}</div><div class="od">{{ o.created_at }} · {{ o['items']|length }} item(s) · {{ o.payment_method }}</div></div>
+                    <span class="status {{ o.status|lower }}">{{ o.status }}</span>
+                </div>
+                <div class="order-body">
+                    {% for it in o['items'] %}
+                    <div class="order-item">
+                        <div><div class="oi-name">{{ it.product_name }}</div><div class="oi-price">{{ it.price|format_price }}</div></div>
+                        <div class="oi-qty">Qty: {{ it.qty }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="order-foot">
+                    <div class="total"><span>Total</span>{{ o.total|format_price }}</div>
+                    <a href="/orders/{{ o.id }}" class="btn btn-outline btn-sm">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-bag-x"></i>
+            <h3>No orders yet</h3>
+            <p>You haven't placed any orders.</p>
+            <a href="/products" class="btn btn-primary">Start Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+<footer><div class="container">&copy; 2026 TechNova &middot; <span>Dark neon theme</span></div></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

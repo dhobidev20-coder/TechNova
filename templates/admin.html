@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - Python Internship{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-card {
+        background: white;
+        border: 1px solid #eeeaf5;
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 5px 20px rgba(50,30,80,.035);
+        text-align: center;
+    }
+
+    .stat-card h3 {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+    }
+
+    .stat-card .value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--dark-purple);
+        margin: 0;
+    }
+
+    .admin-section {
+        background: white;
+        border: 1px solid #eeeaf5;
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(50,30,80,.035);
+    }
+
+    .admin-section h2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--dark-purple);
+        margin-bottom: 18px;
+    }
+
+    .search-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        flex: 1;
+        min-width: 220px;
+        border-radius: 10px;
+        border: 1px solid #dddfe3;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    .btn-search {
+        background: var(--purple);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .btn-search:hover {
+        background: #674da9;
+    }
+
+    .btn-clear {
+        background: #f1ebfa;
+        color: var(--purple);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .btn-clear:hover {
+        background: #e1d7f2;
+    }
+
+    .table {
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 0;
+    }
+
+    .table thead {
+        background: var(--dark-purple);
+    }
+
+    .table th {
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+        border: none;
+        padding: 12px;
+    }
+
+    .table td {
+        border-color: #eeeaf5;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: var(--muted);
+        padding: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="section-heading">
+    <h2><i class="bi bi-shield-check section-icon"></i>Admin Panel</h2>
+    <p>Manage users and contact messages.</p>
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h3>Total Registered Users</h3>
+            <p class="value">{{ total_users }}</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h3>Total Contact Messages</h3>
+            <p class="value">{{ total_messages }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Users Section -->
+<div class="admin-section">
+    <h2><i class="bi bi-people section-icon"></i>Registered Users</h2>
+
+    <form method="GET" action="/admin" class="search-row">
+        <input type="text" name="search" class="search-input" placeholder="Search username or email..." value="{{ search }}">
+        <button type="submit" class="btn-search">Search</button>
+        <a href="/admin" class="btn-clear">Clear</a>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user[0] }}</td>
+                    <td>{{ user[1] }}</td>
+                    <td>{{ user[2] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty-state">No users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Contacts Section -->
+<div class="admin-section">
+    <h2><i class="bi bi-envelope section-icon"></i>Contact Messages</h2>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for contact in contacts %}
+                <tr>
+                    <td>{{ contact[0] }}</td>
+                    <td>{{ contact[1] }}</td>
+                    <td>{{ contact[2] }}</td>
+                    <td>{{ contact[3] }}</td>
+                    <td>{{ contact[4] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-state">No messages found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

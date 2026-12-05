@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart | TechNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.cart-page{max-width:960px;margin:0 auto}
+.cart-empty{text-align:center;padding:60px 20px;background:rgba(15,28,51,.5);border:1px dashed var(--tn-line);border-radius:20px}
+.cart-empty i{font-size:52px;color:var(--tn-neon);margin-bottom:14px;display:block}
+.cart-empty h3{color:var(--ink)}
+.cart-empty p{color:var(--muted);margin-bottom:22px}
+.cart-table{width:100%;border-collapse:separate;border-spacing:0 12px}
+.cart-table th{color:var(--muted);font-size:13px;font-weight:600;padding:12px 8px;border-bottom:2px solid var(--tn-line);text-align:left}
+.cart-row{background:var(--tn-panel);border:1px solid var(--tn-line);border-radius:14px}
+.cart-item{display:flex;align-items:center;gap:14px;padding:14px}
+.cart-item-image{width:90px;height:90px;border-radius:10px;overflow:hidden;background:#0a1526;flex-shrink:0}
+.cart-item-image img{width:100%;height:100%;object-fit:contain}
+.cart-item-title{font-weight:700;color:var(--ink)}
+.cart-item-price{color:var(--muted);font-size:13px}
+.cart-item-qty{display:flex;align-items:center;gap:8px}
+.qty-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--tn-line);background:#0b1428;color:var(--ink);cursor:pointer;font-size:16px}
+.qty-val{font-weight:700;min-width:22px;text-align:center}
+.cart-remove{color:#f87171;background:none;border:none;cursor:pointer;font-size:20px}
+.cart-summary{background:var(--tn-panel);border:1px solid var(--tn-line);border-radius:18px;padding:26px;margin-top:26px;box-shadow:var(--tn-shadow)}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--tn-line);font-size:15px}
+.summary-row:last-child{font-weight:800;font-size:20px;color:var(--ink);padding-top:16px}
+.summary-row .label{color:var(--muted)}
+.checkout-actions{display:flex;gap:12px;margin-top:20px}
+.btn-checkout{flex:1;background:var(--tn-neon);color:#04121f;border:none;border-radius:12px;padding:14px;font-weight:800;cursor:pointer;transition:.25s}
+.btn-checkout:hover{background:#67e8f9;transform:translateY(-2px)}
+.btn-continue{flex:1;background:transparent;color:var(--ink);border:1px solid var(--tn-line);border-radius:12px;padding:14px;font-weight:700;text-align:center;text-decoration:none;transition:.25s}
+.btn-continue:hover{border-color:var(--tn-neon);color:var(--tn-neon)}
+@media(max-width:640px){.checkout-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav class="app-navbar">
+    <div class="container">
+        <a href="/" class="brand"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a><a href="/products">Products</a><a href="/brands">Brands</a><a href="/categories">Categories</a><a href="/contact">Contact</a>
+            {% if username %}<a href="/profile">Profile</a><a href="/my-orders">My Orders</a><a href="/logout">Logout</a>
+            {% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}
+        </div>
+        <div class="nav-actions"><a href="/cart" class="cart-link"><i class="bi bi-cart4"></i><span class="cart-badge">{{ cart_count }}</span></a></div>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container cart-page">
+        {% if not cart %}
+        <div class="cart-empty">
+            <i class="bi bi-cart-x"></i>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added any products yet.</p>
+            <a href="/products" class="btn btn-primary">Start Shopping</a>
+        </div>
+        {% else %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+            <h2 style="color:var(--ink);">Your Cart</h2>
+            <a href="/products" class="btn btn-outline btn-sm">Continue Shopping</a>
+        </div>
+        <table class="cart-table">
+            <thead><tr><th style="width:44%;">Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Remove</th></tr></thead>
+            <tbody>
+            {% for item in cart %}
+            <tr>
+                <td><div class="cart-row"><div class="cart-item">
+                    <div class="cart-item-image"><img src="{{ item.image }}" alt="{{ item.name }}"></div>
+                    <div><div class="cart-item-title">{{ item.name }}</div><div class="cart-item-price">{{ item.price|format_price }}</div></div>
+                </div></div></td>
+                <td>{{ item.price|format_price }}</td>
+                <td><div class="cart-item-qty">
+                    <button class="qty-btn" onclick="changeQty('{{ item.id }}', -1)">−</button>
+                    <span class="qty-val">{{ item.qty }}</span>
+                    <button class="qty-btn" onclick="changeQty('{{ item.id }}', 1)">+</button>
+                </div></td>
+                <td><span class="fw-bold">{{ (item.price * item.qty)|format_price }}</span></td>
+                <td><form action="/cart/remove" method="POST" style="display:inline;" onsubmit="return confirm('Remove this item?')">
+                    <input type="hidden" name="product_id" value="{{ item.id }}"><button class="cart-remove" type="submit">&times;</button>
+                </form></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="cart-summary">
+            <div class="summary-row"><span class="label">Subtotal</span><span>{{ total|format_price }}</span></div>
+            <div class="summary-row"><span class="label">Shipping</span><span style="color:var(--tn-neon);font-weight:700;">FREE</span></div>
+            <div class="summary-row"><span class="label">Total</span><span>{{ total|format_price }}</span></div>
+            <div class="checkout-actions">
+                <a href="/checkout" class="btn-checkout">Proceed to Checkout</a>
+                <a href="/products" class="btn-continue">Continue Shopping</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<footer><div class="container">&copy; 2026 TechNova &middot; <span>Designed with the dark neon theme</span></div></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+function changeQty(id, d){
+    const f=document.createElement('form'); f.method='POST'; f.action='/cart/update';
+    f.innerHTML='<input type="hidden" name="product_id" value="'+id+'"><input type="hidden" name="delta" value="'+d+'">';
+    document.body.appendChild(f); f.submit();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+</head>
+<body>
+
+    <h1>Update Employee Details</h1>
+
+    <form method="POST">
+
+        <input type="text" name="name"
+        value="{{ employee.name }}" required><br><br>
+
+        <input type="number" name="age"
+        value="{{ employee.age }}" required><br><br>
+
+        <input type="text" name="gender"
+        value="{{ employee.gender }}" required><br><br>
+
+        <input type="text" name="department"
+        value="{{ employee.department }}" required><br><br>
+
+        <input type="text" name="designation"
+        value="{{ employee.designation }}" required><br><br>
+
+        <input type="number" name="salary"
+        value="{{ employee.salary }}" required><br><br>
+
+        <input type="email" name="email"
+        value="{{ employee.email }}" required><br><br>
+
+        <input type="text" name="phone"
+        value="{{ employee.phone }}" required><br><br>
+
+        <button type="submit">Update Employee</button>
+
+    </form>
+
+</body>
+</html>

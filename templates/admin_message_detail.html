@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message | ShopEase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f4f6fc; color:#1e293b; }
+.sidebar { width:260px; height:100vh; position:fixed; left:0; top:0; background:linear-gradient(180deg,#171b3b,#252a55); padding:28px 18px; color:#fff; }
+.logo { font-size:23px; font-weight:800; margin-bottom:45px; padding-left:12px; }
+.logo span { color:#a78bfa; }
+.menu-title { font-size:11px; color:#9299bd; margin:25px 12px 12px; letter-spacing:2px; }
+.sidebar a { display:block; text-decoration:none; color:#cbd5e1; padding:14px 15px; border-radius:10px; margin-bottom:7px; font-size:14px; transition:.3s; }
+.sidebar a:hover, .sidebar a.active { background:linear-gradient(90deg,#7658df,#9675f5); color:#fff; transform:translateX(4px); }
+.sidebar .bottom { position:absolute; bottom:25px; left:18px; right:18px; }
+.main { margin-left:260px; padding:35px 40px; max-width:860px; }
+.topbar { margin-bottom:24px; }
+.btn { padding:11px 18px; border-radius:10px; border:none; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; }
+.btn-light { background:#eef0f8; color:#333; }
+.panel { background:#fff; border-radius:18px; padding:28px; box-shadow:0 5px 25px rgba(0,0,0,.035); }
+.panel h1 { font-size:22px; font-weight:800; color:#20264b; margin-bottom:6px; }
+.meta { display:flex; gap:20px; flex-wrap:wrap; color:#9298ad; font-size:13px; margin-bottom:22px; }
+.meta strong { color:#424968; }
+.msg-body { background:#f8fafc; border:1px solid #edf0f8; border-radius:12px; padding:20px; font-size:15px; line-height:1.7; color:#334155; white-space:pre-wrap; }
+.actions { display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+.btn-toggle { background:#eef0ff; color:#5b47c9; }
+.btn-del { background:#fdeaea; color:#d64545; }
+.btn-del:hover { background:#e04848; color:#fff; }
+@media(max-width:1000px){ .sidebar{width:210px;} .main{margin-left:210px;padding:24px;} }
+@media(max-width:650px){ .sidebar{position:relative;width:100%;height:auto;} .sidebar .bottom{position:static;} .main{margin-left:0;padding:16px;} }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">Shop<span>Ease.</span></div>
+    <div class="menu-title">MAIN MENU</div>
+    <a href="{{ url_for('admin_dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('admin_products') }}">📦 Products</a>
+    <a href="{{ url_for('admin_orders') }}">🛒 Orders</a>
+    <a href="{{ url_for('admin_messages') }}" class="active">📩 Messages</a>
+    <div class="menu-title">MANAGEMENT</div>
+    <a href="{{ url_for('home') }}">🌐 Visit Website</a>
+    <div class="bottom"><a href="{{ url_for('logout') }}">🚪 Logout</a></div>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <a href="{{ url_for('admin_messages') }}" class="btn btn-light">← Back to Messages</a>
+    </div>
+
+    <div class="panel">
+        <h1>{{ msg['subject'] }}</h1>
+        <div class="meta">
+            <span>From <strong>{{ msg['name'] }}</strong></span>
+            <span>Email <strong>{{ msg['email'] }}</strong></span>
+            <span>Status <strong>{{ 'Read' if msg['is_read'] else 'Unread' }}</strong></span>
+        </div>
+        <div class="msg-body">{{ msg['message'] }}</div>
+
+        <div class="actions">
+            <form method="POST" action="{{ url_for('admin_message_toggle', msg_id=msg['id']) }}" style="display:inline;">
+                <button type="submit" class="btn btn-toggle">Mark as {{ 'Unread' if msg['is_read'] else 'Read' }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('admin_message_delete', msg_id=msg['id']) }}" style="display:inline;" onsubmit="return confirm('Delete this message?');">
+                <button type="submit" class="btn btn-del">Delete Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

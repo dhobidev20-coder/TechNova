@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | TechNova</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .page-header { padding: 50px 0 20px; }
+        .page-header h1 { font-size: 36px; font-weight: 800; color: var(--tn-primary); margin-bottom: 8px; }
+        .page-header p { color: var(--tn-gray); font-size: 17px; }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+        .filter-group { display: flex; gap: 10px; align-items: center; background: #fff; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--tn-border); }
+        .filter-group select { border: none; outline: none; font-size: 14px; color: var(--tn-primary); background: transparent; cursor: pointer; }
+        .filter-group label { font-size: 13px; font-weight: 600; color: var(--tn-gray); margin-right: 6px; }
+        .count-badge { font-size: 13px; font-weight: 700; color: var(--tn-secondary); }
+        .no-results { text-align: center; padding: 60px 20px; color: var(--tn-gray); }
+        .no-results i { font-size: 48px; margin-bottom: 14px; display: block; color: var(--tn-border); }
+        .prod-count { font-weight: 600; color: var(--tn-primary); }
+        .product-image { height: 220px !important; background: #fff; }
+        .product-image img { object-fit: contain !important; }
+        .cat-showcase { position: relative; width: 100%; height: 440px; overflow: hidden; background: #0b1428; margin-bottom: 30px; border-radius: 0 0 18px 18px; }
+        .cs-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; animation: ken 7s ease-in-out infinite alternate; }
+        .cs-slide.active { opacity: 1; }
+        @keyframes ken { 0% { transform: scale(1.05); } 100% { transform: scale(1.16); } }
+        .cs-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,13,26,.88), rgba(7,13,26,.05)); }
+        .cs-title { position: absolute; bottom: 24px; left: 28px; color: #fff; font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+        .cs-controls { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; }
+        .cs-btn { background: rgba(0,0,0,.5); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px; }
+        .cs-btn:hover { background: var(--tn-secondary); }
+        @media (max-width: 768px) { .cat-showcase { height: 240px; } .cs-title { font-size: 18px; left: 16px; bottom: 16px; } }
+    </style>
+</head>
+<body>
+
+<nav class="app-navbar">
+    <div class="container">
+        <a href="/" class="nav-brand"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products" class="active">Products</a>
+            <a href="/brands">Brands</a>
+            <a href="/categories">Categories</a>
+            <a href="/contact">Contact</a>
+            {% if username %}<a href="/profile">Profile</a><a href="/my-orders">My Orders</a><a href="/logout">Logout</a>
+            {% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}
+        </div>
+        <div class="nav-actions">
+            <a href="/cart" class="cart-link"><i class="bi bi-cart4"></i>                     Cart <span class="cart-badge">{{ cart_count }}</span></a>
+        </div>
+    </div>
+</nav>
+
+{% if video_images %}
+<section class="cat-showcase" id="catShowcase" aria-label="Category showcase">
+    <img id="csA" class="cs-slide active" src="{{ video_images[0] }}" alt="Showcase">
+    <img id="csB" class="cs-slide" alt="Showcase">
+    <div class="cs-overlay"></div>
+    <div class="cs-title">{{ (selected_category|capitalize if selected_category else 'Featured') }} Showcase</div>
+    <div class="cs-controls">
+        <button class="cs-btn" id="csPlay" type="button" onclick="csToggle()"><i class="bi bi-pause-fill"></i> Pause</button>
+        <button class="cs-btn" id="csMute" type="button" onclick="csMute()"><i class="bi bi-volume-mute"></i> Mute</button>
+    </div>
+</section>
+{% endif %}
+
+<section class="page-header">
+    <div class="container">
+        <h1>All Products</h1>
+        <p>Browse our complete electronics catalog.</p>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+        <div class="toolbar">
+            <div class="filter-group" style="flex:1; min-width:220px;">
+                <input type="text" id="searchInput" placeholder="🔍 Search products..."
+                       value="{{ search }}"
+                       style="border:none; outline:none; flex:1; font-size:14px; background:transparent; color:var(--tn-primary);"
+                       onkeydown="if(event.key==='Enter'){applySearch();}">
+                <button onclick="applySearch()" class="btn btn-primary btn-sm" style="padding:6px 14px;">Search</button>
+            </div>
+            <div class="filter-group">
+                <label>Category</label>
+                <select id="categoryFilter" onchange="filterByCategory(this.value)">
+                    <option value="">All Categories</option>
+                    {% for c in categories %}
+                    <option value="{{ c }}" {% if selected_category == c %}selected{% endif %}>{{ c|capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Brand</label>
+                <select id="brandFilter" onchange="filterByBrand(this.value)">
+                    <option value="">All Brands</option>
+                    {% for b in brands %}
+                    <option value="{{ b }}" {% if selected_brand == b %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Sort by</label>
+                <select id="sortFilter" onchange="sortBy(this.value)">
+                    <option value="featured" {% if sort == 'featured' %}selected{% endif %}>Featured</option>
+                    <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+            </div>
+            <div class="count-badge"><span class="prod-count">{{ products|length }}</span> products found</div>
+        </div>
+
+        {% if products %}
+        <div class="products-grid">
+            {% for p in products %}
+            <div class="product-card">
+                <div class="product-badge">
+                    {% if p.discount %}<span class="badge badge-danger">-{{ p.discount }}%</span>
+                    {% elif p.best_seller %}<span class="badge badge-success">Best Seller</span>
+                    {% elif p.new_arrival %}<span class="badge badge-primary">New</span>{% endif %}
+                </div>
+                <div class="product-actions">
+                    <form action="/cart/add" method="POST" style="display:inline;">
+                        <input type="hidden" name="product_id" value="{{ p.id }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button class="icon-btn" type="submit" title="Add to Cart"><i class="bi bi-cart-plus"></i></button>
+                    </form>
+                </div>
+                <div class="product-image">
+                    <img src="{{ p.image }}" alt="{{ p.name }}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">{{ p.brand if p.brand else (p.category|replace('_', ' ') | capitalize) }}</div>
+                    <div class="product-title">{{ p.name }}</div>
+                    <div class="product-rating">
+                        {% for r in range(p.rating) %}<i class="bi bi-star-fill filled"></i>{% endfor %}
+                        {% for r in range(5 - p.rating) %}<i class="bi bi-star empty"></i>{% endfor %}
+                        <span>({{ p.reviews }})</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current">{{ p.price|format_price }}</span>
+                        {% if p.old_price %}<span class="old">{{ p.old_price|format_price }}</span>{% endif %}
+                    </div>
+                    <a href="/product/{{ p.id }}" class="btn btn-primary">View Details <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <i class="bi bi-search"></i>
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or search.</p>
+            <a href="/products" class="btn btn-primary">Reset Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-bottom" style="margin-top:0;">
+            <div>&copy; 2026 TechNova Electronics Store. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+function filterByCategory(val){
+    const url = new URL(window.location);
+    if(val) url.searchParams.set('category', val); else url.searchParams.delete('category');
+    window.location.href = url.toString();
+}
+function filterByBrand(val){
+    const url = new URL(window.location);
+    if(val) url.searchParams.set('brand', val); else url.searchParams.delete('brand');
+    window.location.href = url.toString();
+}
+function applySearch(){
+    const url = new URL(window.location);
+    const q = document.getElementById('searchInput').value.trim();
+    if(q) url.searchParams.set('search', q); else url.searchParams.delete('search');
+    window.location.href = url.toString();
+}
+function sortBy(val){
+    const url = new URL(window.location);
+    url.searchParams.set('sort', val);
+    window.location.href = url.toString();
+}
+</script>
+<script>
+const csImgs = {{ video_images|tojson }};
+let csIdx = 0, csTimer = null, csPlaying = true, csMuted = true, csFlip = false;
+function csShow(i){
+    if(!csImgs.length) return;
+    csIdx = ((i % csImgs.length) + csImgs.length) % csImgs.length;
+    const a = document.getElementById('csA'), b = document.getElementById('csB');
+    const incoming = csFlip ? a : b, outgoing = csFlip ? b : a;
+    incoming.src = csImgs[csIdx]; incoming.classList.add('active'); outgoing.classList.remove('active');
+    csFlip = !csFlip;
+}
+function csStart(){ if(csTimer) clearInterval(csTimer); csTimer = setInterval(() => csShow(csIdx + 1), 4000); }
+function csToggle(){
+    csPlaying = !csPlaying;
+    if(csPlaying) csStart(); else { clearInterval(csTimer); csTimer = null; }
+    document.getElementById('csPlay').innerHTML = csPlaying ? '<i class="bi bi-pause-fill"></i> Pause' : '<i class="bi bi-play-fill"></i> Play';
+}
+function csMute(){
+    csMuted = !csMuted;
+    document.getElementById('csMute').innerHTML = csMuted ? '<i class="bi bi-volume-mute"></i> Mute' : '<i class="bi bi-volume-up"></i> Sound';
+}
+if(csImgs.length) csStart();
+</script>
+</body>
+</html>

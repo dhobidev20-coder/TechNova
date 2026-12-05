@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f6f9fe;
+            color: #0f172a;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e6edf7;
+            color: #0f172a;
+            position: fixed;
+            padding: 25px 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #334155;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e6edf7;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(37,99,235,.06);
+        }
+
+        .card h3 {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card h1 {
+            color: #0f172a;
+            font-size: 30px;
+        }
+
+        .recent {
+            background: #ffffff;
+            border: 1px solid #e6edf7;
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 30px;
+            box-shadow: 0 4px 14px rgba(37,99,235,.06);
+        }
+
+        .recent h2 { color:#0f172a; margin-bottom: 15px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e6edf7;
+            color: #0f172a;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        @media(max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('admin_products') }}">📦 Products</a>
+    <a href="{{ url_for('admin_orders') }}">🛒 Orders</a>
+    <a href="{{ url_for('admin_messages') }}">📩 Messages{% if unread_messages %} ({{ unread_messages }}){% endif %}</a>
+    <a href="{{ url_for('home') }}">🌐 Visit Website</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Dashboard Overview</h1>
+        <h3>Welcome, Admin 👋</h3>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <h1>{{ total_products }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Categories</h3>
+            <h1>{{ total_categories }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h1>{{ total_orders }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <h1>₹{{ total_revenue }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <h1>{{ total_customers }}</h1>
+        </div>
+
+    </div>
+
+    <div class="recent">
+
+        <h2>Order Status Overview</h2>
+
+        <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+            <div style="flex:1; min-width:130px; background:#fef3c7; border-radius:12px; padding:16px;">
+                <div style="font-size:12px; color:#92400e; font-weight:700; text-transform:uppercase;">Pending</div>
+                <div style="font-size:24px; font-weight:800; color:#92400e;">{{ status_counts.get('Pending', 0) }}</div>
+            </div>
+            <div style="flex:1; min-width:130px; background:#dbeafe; border-radius:12px; padding:16px;">
+                <div style="font-size:12px; color:#1d4ed8; font-weight:700; text-transform:uppercase;">Processing</div>
+                <div style="font-size:24px; font-weight:800; color:#1d4ed8;">{{ status_counts.get('Processing', 0) }}</div>
+            </div>
+            <div style="flex:1; min-width:130px; background:#ede9fe; border-radius:12px; padding:16px;">
+                <div style="font-size:12px; color:#6d28d9; font-weight:700; text-transform:uppercase;">Shipped</div>
+                <div style="font-size:24px; font-weight:800; color:#6d28d9;">{{ status_counts.get('Shipped', 0) }}</div>
+            </div>
+            <div style="flex:1; min-width:130px; background:#d1fae5; border-radius:12px; padding:16px;">
+                <div style="font-size:12px; color:#059669; font-weight:700; text-transform:uppercase;">Delivered</div>
+                <div style="font-size:24px; font-weight:800; color:#059669;">{{ status_counts.get('Delivered', 0) }}</div>
+            </div>
+        </div>
+
+        <div style="margin-top:14px;">
+            <a href="{{ url_for('admin_orders') }}" style="color:#7357d7; font-weight:700; text-decoration:none;">Manage Orders →</a>
+        </div>
+
+    </div>
+
+    <div class="recent">
+
+        <h2>Recent Orders</h2>
+
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+
+            {% for order in recent_orders %}
+            <tr>
+                <td>{{ order['id'] }}</td>
+                <td>{{ order['customer_name'] }}</td>
+                <td>₹{{ order['total_amount'] }}</td>
+                <td>{{ order['status'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No orders found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

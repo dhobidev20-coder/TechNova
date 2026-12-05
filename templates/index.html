@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova | Premium Electronics Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#f6f9fe;--panel:#fff;--blue:#2563eb;--blue2:#3b82f6;--ink:#0f172a;--muted:#64748b;--line:#e6edf7;--primary:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.container{max-width:1320px;width:100%;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:.25s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.35)}
+.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:18px;height:70px}
+.logo{font-family:'Outfit';font-size:23px;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.logo i,.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:6px;flex:1}
+.nav-links a{padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:#eff6ff}
+.search{display:flex;align-items:center;background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px;min-width:220px}
+.search input{border:none;background:transparent;outline:none;width:100%;font-size:14px}
+.search button{background:none;border:none;color:var(--muted);cursor:pointer}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.cart-link{position:relative;color:var(--primary);font-weight:700;padding:8px 12px;border-radius:8px;text-decoration:none}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.nav-auth{color:var(--muted);font-weight:600;font-size:14px;padding:8px 10px;text-decoration:none}
+
+.hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:80px 0}
+.hero-badge{display:inline-flex;gap:8px;background:#dbeafe;border:1px solid #bfdbfe;color:var(--blue);padding:7px 16px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,4.5vw,54px);font-weight:800;letter-spacing:-1px;color:var(--primary)}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);max-width:520px;margin:16px 0 26px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{height:400px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(37,99,235,.12)}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+
+.section{padding:70px 0}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-size:32px;font-weight:800;color:var(--primary)}
+.sec-head p{color:var(--muted);margin-top:6px}
+.sec-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.sec-row h2{font-size:26px;font-weight:800;color:var(--primary)}
+.view-all{color:var(--blue);font-weight:700;text-decoration:none}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-card{position:relative;height:230px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.05);transition:.3s}
+.cat-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(37,99,235,.18)}
+.cat-card img{width:100%;height:100%;object-fit:cover}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,.85),rgba(15,23,42,.05));display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.cat-ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px}
+.cat-overlay h3{font-size:19px;font-weight:800}
+.cat-overlay p{font-size:13px;opacity:.9}
+.cat-explore{font-weight:700;font-size:13px}
+
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:.3s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(37,99,235,.15);border-color:#bfdbfe}
+.pcard-img{height:210px;background:#f1f5f9;overflow:hidden}
+.pcard-img img{width:100%;height:100%;object-fit:contain;transition:.5s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.disc{position:absolute;top:12px;left:12px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;z-index:2}
+.pcard-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.pcard-brand{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
+.pcard-name{font-weight:700;font-size:15px;color:var(--primary);min-height:40px}
+.stars{color:#f59e0b;font-size:12px;margin:6px 0}
+.price{margin-bottom:12px}
+.price .cur{font-size:18px;font-weight:800;color:var(--primary)}
+.price .old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px}
+.pcard-actions{display:flex;gap:8px;margin-top:auto}
+.btn-add{flex:1;background:var(--blue);color:#fff;border:none;border-radius:9px;padding:9px;font-weight:800;font-size:13px;cursor:pointer}
+.btn-add:hover{background:#1d4ed8}
+.btn-view{background:#eff6ff;color:var(--primary);border-radius:9px;padding:9px 12px;font-weight:700;font-size:13px;text-decoration:none}
+.btn-view:hover{background:var(--blue);color:#fff}
+
+.brand-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.brand-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 24px;font-weight:800;color:var(--primary);transition:.25s;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.brand-chip:hover{transform:translateY(-4px);border-color:var(--blue);color:var(--blue)}
+
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.tcard .quote{color:var(--muted);font-style:italic;margin-bottom:16px}
+.tcard .who{display:flex;align-items:center;gap:12px}
+.tcard .av{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tcard b{color:var(--primary)}
+
+footer{background:#0f172a;color:#cbd5e1;padding:50px 0 24px;margin-top:30px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:30px}
+.fbrand{font-family:'Outfit';font-size:20px;font-weight:800;color:#fff;display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.fbrand i,.fbrand span{color:#93c5fd}
+.fdesc{color:#94a3b8;font-size:14px;max-width:280px;margin-bottom:16px}
+.socials{display:flex;gap:10px}
+.socials a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center}
+.socials a:hover{background:var(--blue)}
+.fcol h4{color:#fff;margin-bottom:16px;font-size:16px}
+.fcol a{display:block;color:#94a3b8;font-size:14px;margin-bottom:10px;text-decoration:none}
+.fcol a:hover{color:#93c5fd}
+.fbottom{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;font-size:13px;color:#94a3b8;flex-wrap:wrap;gap:10px}
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr}.cat-grid{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:repeat(2,1fr)}.tgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.nav-links{display:none}.search{min-width:160px}}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}.cat-grid{grid-template-columns:1fr}.hero-visual{height:260px}.search{display:none}}
+</style>
+</head>
+<body>
+
+{% macro card(p) %}
+<div class="pcard">
+    {% if p.discount %}<span class="disc">-{{ p.discount }}%</span>{% endif %}
+    <div class="pcard-img"><img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy"></div>
+    <div class="pcard-body">
+        <div class="pcard-brand">{{ p.brand if p.brand else p.category }}</div>
+        <div class="pcard-name">{{ p.name }}</div>
+        <div class="stars">{% for i in range(p.rating) %}<i class="bi bi-star-fill"></i>{% endfor %}{% for i in range(5 - p.rating) %}<i class="bi bi-star"></i>{% endfor %}</div>
+        <div class="price"><span class="cur">{{ p.price|format_price }}</span>{% if p.old_price %}<span class="old">{{ p.old_price|format_price }}</span>{% endif %}</div>
+        <div class="pcard-actions">
+            <form method="POST" action="/cart/add" style="flex:1;display:flex;"><input type="hidden" name="product_id" value="{{ p.id }}"><input type="hidden" name="quantity" value="1"><button class="btn-add" type="submit">Add to Cart</button></form>
+            <a href="/product/{{ p.id }}" class="btn-view">View</a>
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+<nav class="nav">
+    <div class="container nav-inner">
+        <a href="/" class="logo"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></a>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a><a href="/products">Products</a><a href="/brands">Brands</a><a href="/categories">Categories</a><a href="#offers">Offers</a><a href="/contact">Contact</a>
+            {% if username %}<a href="/profile">Profile</a><a href="/my-orders">My Orders</a><a href="/logout">Logout</a>
+            {% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}
+        </div>
+        <form class="search" action="/products" method="GET"><input type="text" name="search" placeholder="Search products..."><button type="submit"><i class="bi bi-search"></i></button></form>
+        <div class="nav-actions"><a href="/cart" class="cart-link"><i class="bi bi-cart4"></i><span class="cart-badge">{{ cart_count }}</span></a></div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div>
+            <span class="hero-badge"><i class="bi bi-stars"></i> PREMIUM ELECTRONICS, BETTER PRICES</span>
+            <h1>Power Your <span>Digital Life</span></h1>
+            <p>Discover premium smartphones, laptops, headphones and more at unbeatable prices. Shop the latest tech with fast delivery.</p>
+            <div class="hero-actions">
+                <a href="/products" class="btn btn-primary">Shop Now <i class="bi bi-arrow-right"></i></a>
+                <a href="/categories" class="btn btn-outline">Explore Categories</a>
+            </div>
+        </div>
+        <div class="hero-visual">{% if hero_image %}<img src="{{ hero_image }}" alt="Premium electronics">{% endif %}</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head"><h2>Shop by Category</h2><p>Explore our premium collections</p></div>
+        <div class="cat-grid">
+            {% set items = [('smartphones','Smartphones','bi-phone','Latest 5G phones'),('laptops','Laptops','bi-laptop','Work & gaming'),('headphones','Headphones','bi-headphones','Immersive sound'),('smart-watches','Smartwatches','bi-watch','Health & fitness')] %}
+            {% for key,title,icon,desc in items %}
+            <a href="/products?category={{ key }}" class="cat-card">
+                {% if cat_images.get(key) %}<img src="{{ cat_images[key] }}" alt="{{ title }}">{% endif %}
+                <div class="cat-overlay"><div class="cat-ico"><i class="{{ icon }}"></i></div><h3>{{ title }}</h3><p>{{ desc }}</p><span class="cat-explore">Explore <i class="bi bi-arrow-right"></i></span></div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-row"><div><h2>Featured Products</h2><p class="text-muted">Handpicked tech for you</p></div><a href="/products" class="view-all">View All</a></div>
+        <div class="pgrid">{% for p in featured %}{{ card(p) }}{% endfor %}</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-row"><div><h2>Trending Smartphones</h2><p class="text-muted">Most loved right now</p></div><a href="/products?category=smartphones" class="view-all">View All</a></div>
+        <div class="pgrid">{% for p in trending %}{{ card(p) }}{% endfor %}</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-row"><div><h2>Best Selling Laptops</h2><p class="text-muted">Top rated machines</p></div><a href="/products?category=laptops" class="view-all">View All</a></div>
+        <div class="pgrid">{% for p in laptops %}{{ card(p) }}{% endfor %}</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-row"><div><h2>Today's Best Deals</h2><p class="text-muted">Biggest discounts</p></div><a href="/products?sort=price_asc" class="view-all">View All</a></div>
+        <div class="pgrid">{% for p in deals %}{{ card(p) }}{% endfor %}</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head"><h2>Trusted Brands</h2><p>Leading electronics brands</p></div>
+        <div class="brand-row">{% for b in brands %}<a href="/products?brand={{ b }}" class="brand-chip">{{ b }}</a>{% endfor %}</div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="fgrid">
+            <div><div class="fbrand"><i class="bi bi-cpu-fill"></i> Tech<span>Nova</span></div><p class="fdesc">Your trusted destination for premium electronics.</p><div class="socials"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a></div></div>
+            <div class="fcol"><h4>Shop</h4><a href="/products">All Products</a><a href="/categories">Categories</a><a href="/brands">Brands</a></div>
+            <div class="fcol"><h4>Support</h4><a href="/contact">Contact</a><a href="#">Returns</a><a href="#">Warranty</a></div>
+            <div class="fcol"><h4>Account</h4>{% if username %}<a href="/my-orders">My Orders</a><a href="/logout">Logout</a>{% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}<a href="/cart">Cart</a></div>
+        </div>
+        <div class="fbottom"><div>&copy; 2026 TechNova</div><div>Designed with <i class="bi bi-heart-fill" style="color:#ef4444;"></i></div></div>
+    </div>
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

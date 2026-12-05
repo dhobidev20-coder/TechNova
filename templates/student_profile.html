@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Student Profile - Python Internship{% endblock %}
+
+{% block content %}
+<div class="section-heading">
+    <h2><i class="bi bi-person section-icon"></i>Student Profile</h2>
+    <p>View the student's academic information.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="feature-card">
+            <div class="card-icon blue-icon">
+                <i class="bi bi-person-badge"></i>
+            </div>
+            <h5>{{ student['name'] }}</h5>
+            <p><strong>Age:</strong> {{ student['age'] }}</p>
+            <p><strong>Course:</strong> {{ student['course'] }}</p>
+            <p><strong>Percentage:</strong> {{ student['percentage'] }}%</p>
+            <a href="/dashboard" class="custom-btn"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

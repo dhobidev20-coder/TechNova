@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Student Details</h2>
+
+    <form method="POST">
+
+        <label>Student Name</label>
+        <input type="text" name="name"
+               value="{{ student[1] }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               value="{{ student[2] }}" required>
+
+        <label>Course</label>
+        <input type="text" name="course"
+               value="{{ student[3] }}" required>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+    <br>
+
+    <a href="/task17">Back to Students</a>
+
+</div>
+
+</body>
+</html>
