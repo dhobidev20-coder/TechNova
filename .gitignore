@@ -26,3 +26,6 @@ templates/*.backup_*.html
 templates/audit_database.py
 
 templates/*.dark_*.html
+
+download_laptop_images*.py
+notes.txt
